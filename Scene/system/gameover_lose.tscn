@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://e6gak17e6f8e"]
+
+[ext_resource type="Script" uid="uid://dj4vkrfcqnuuh" path="res://scripts/system/gameover_lose.gd" id="1_v8o5t"]
+[ext_resource type="Texture2D" uid="uid://b7wq6wjgwvbk7" path="res://art_assets/background/bcg_end_lose.png" id="2_4l10y"]
+
+[node name="GameOver" type="CanvasLayer" unique_id=744370658]
+script = ExtResource("1_v8o5t")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1465942013]
+offset_left = -41.0
+offset_top = -58.0
+offset_right = 2042.0
+offset_bottom = 1139.0
+texture = ExtResource("2_4l10y")
+expand_mode = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1477438341]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=2102536497]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1983830991]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17375052, 0.62007535, 0.7311791, 1)
+theme_override_font_sizes/font_size = 100
+text = "YOU LOSE"
+
+[node name="RestartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1775193895]
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+text = "Restart"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1553217478]
+offset_left = 348.0
+offset_top = 859.0
+offset_right = 1645.0
+offset_bottom = 1034.0
+color = Color(0, 0, 0, 0.4117647)
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=1795469663]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 47.0
+offset_right = 1286.0
+offset_bottom = 134.0
+theme_override_font_sizes/font_size = 30
+text = "The Eastern sky bleeds purple, and the cry of the Sect Master falls silent forever. The divine transmission ends in chaos. But maybe there's still another chance...."
+autowrap_mode = 2
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]

@@ -1,0 +1,245 @@
+[gd_scene format=3 uid="uid://b1vdm2dchhc2i"]
+
+[ext_resource type="Script" uid="uid://12ehut4bb56k" path="res://scripts/ui/pause_menu.gd" id="1_7xpis"]
+[ext_resource type="Texture2D" uid="uid://cr5aj7wtnbdj6" path="res://art_assets/ui/Complete_UI_Book_Styles_Pack_Free_v1.0/01_TravelBookLite/Sprites/UI_TravelBook_BookCover01a.png" id="1_cokpm"]
+[ext_resource type="Texture2D" uid="uid://docy75ofkpcam" path="res://art_assets/ui/Complete_UI_Book_Styles_Pack_Free_v1.0/01_TravelBookLite/Sprites/UI_TravelBook_Popup01a.png" id="2_7xpis"]
+[ext_resource type="Texture2D" uid="uid://u2axjphr0m6b" path="res://art_assets/ui/Complete_UI_Book_Styles_Pack_Free_v1.0/01_TravelBookLite/Sprites/UI_TravelBook_IconCross01a.png" id="4_vgx5q"]
+[ext_resource type="Texture2D" uid="uid://cutwhnqcsf167" path="res://art_assets/ui/slider/slider_normal.png" id="5_j0e1t"]
+[ext_resource type="PackedScene" uid="uid://kqx4twth4his" path="res://Scene/ui/normal_button.tscn" id="5_v63ll"]
+[ext_resource type="Texture2D" uid="uid://bjf2wnj1yegrg" path="res://art_assets/ui/slider/slider_hover.png" id="6_f6x7j"]
+[ext_resource type="Script" uid="uid://cl5smtaua34wt" path="res://scripts/ui/back_main_window.gd" id="8_f6x7j"]
+[ext_resource type="Texture2D" uid="uid://cm8vhdyfnw4jt" path="res://art_assets/tutorial_image.png" id="8_y8a0d"]
+
+[sub_resource type="Theme" id="Theme_j0e1t"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f6x7j"]
+bg_color = Color(0.6583916, 0.26732484, 0.85554826, 1)
+border_width_top = 10
+border_width_bottom = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y8a0d"]
+bg_color = Color(0.42673352, 0.6269334, 0.7672408, 1)
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1743093916]
+process_mode = 3
+layer = 10
+script = ExtResource("1_7xpis")
+
+[node name="ScreenOverlay" type="TextureRect" parent="." unique_id=475909854]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 400.0
+offset_top = 192.0
+offset_right = -378.0
+offset_bottom = -171.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_cokpm")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MenuBox" type="NinePatchRect" parent="ScreenOverlay" unique_id=270268114]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 30.0
+offset_right = -55.0
+offset_bottom = -37.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_7xpis")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20
+
+[node name="CloseBtn" type="TextureButton" parent="ScreenOverlay/MenuBox" unique_id=1147125322]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+texture_normal = ExtResource("4_vgx5q")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HSlider" type="HSlider" parent="ScreenOverlay" unique_id=2043342919]
+layout_mode = 0
+offset_left = 316.0
+offset_top = 108.0
+offset_right = 992.0
+offset_bottom = 208.0
+theme = SubResource("Theme_j0e1t")
+theme_override_icons/grabber = ExtResource("5_j0e1t")
+theme_override_icons/grabber_highlight = ExtResource("6_f6x7j")
+theme_override_styles/slider = SubResource("StyleBoxFlat_f6x7j")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_y8a0d")
+max_value = 1.0
+step = 0.01
+value = 0.8
+
+[node name="Label" type="Label" parent="ScreenOverlay/HSlider" unique_id=1533002861]
+layout_mode = 0
+offset_left = -210.0
+offset_top = 24.0
+offset_right = -63.0
+offset_bottom = 79.0
+theme_override_colors/font_color = Color(0.010918124, 0.16949904, 0.5243763, 1)
+theme_override_font_sizes/font_size = 40
+text = "Volume"
+
+[node name="Continue" parent="ScreenOverlay" unique_id=357304590 instance=ExtResource("5_v63ll")]
+layout_mode = 0
+offset_left = 375.0
+offset_top = 535.0
+offset_right = 729.555
+offset_bottom = 642.0
+button_text = "Continue"
+
+[node name="Quit" parent="ScreenOverlay" unique_id=2099660001 instance=ExtResource("5_v63ll")]
+layout_mode = 0
+offset_left = 375.0
+offset_top = 384.0
+offset_right = 729.555
+offset_bottom = 491.0
+button_text = "Quit"
+
+[node name="Tutorial" parent="ScreenOverlay" unique_id=1189500148 instance=ExtResource("5_v63ll")]
+layout_mode = 0
+offset_left = 378.0
+offset_top = 232.0
+offset_right = 732.55493
+offset_bottom = 339.0
+button_text = "Tutorial"
+
+[node name="TutorialImage" type="TextureRect" parent="ScreenOverlay" unique_id=1204543071]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.3458844
+anchor_top = -0.32496512
+anchor_right = 1.3345009
+anchor_bottom = 1.1799163
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_y8a0d")
+metadata/_edit_use_anchors_ = true
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=822993399]
+visible = false
+offset_top = -60.0
+offset_right = 1978.0
+offset_bottom = 1069.0
+color = Color(0, 0, 0, 0.46666667)
+
+[node name="BackMainWindow" type="PanelContainer" parent="." unique_id=821999516]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -520.75
+offset_top = -214.0
+offset_right = 520.75
+offset_bottom = 214.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_f6x7j")
+
+[node name="ScreenOverlay" type="TextureRect" parent="BackMainWindow" unique_id=2140467590]
+layout_mode = 2
+texture = ExtResource("1_cokpm")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MenuBox" type="NinePatchRect" parent="BackMainWindow/ScreenOverlay" unique_id=1706093981]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 30.0
+offset_right = -55.0
+offset_bottom = -37.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_7xpis")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20
+
+[node name="MarginContainer" type="MarginContainer" parent="BackMainWindow/ScreenOverlay/MenuBox" unique_id=1426622928]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BackMainWindow/ScreenOverlay/MenuBox/MarginContainer" unique_id=1527453075]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="QuestionLabel" type="Label" parent="BackMainWindow/ScreenOverlay/MenuBox/MarginContainer/VBoxContainer" unique_id=1846465890]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 49
+text = "Save current progress before exit?"
+horizontal_alignment = 1
+
+[node name="ButtonContainer" type="HBoxContainer" parent="BackMainWindow/ScreenOverlay/MenuBox/MarginContainer/VBoxContainer" unique_id=1122632059]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 80
+alignment = 1
+
+[node name="SaveButton2" parent="BackMainWindow/ScreenOverlay/MenuBox/MarginContainer/VBoxContainer/ButtonContainer" unique_id=1920630743 instance=ExtResource("5_v63ll")]
+custom_minimum_size = Vector2(330, 120)
+layout_mode = 2
+button_text = "Save & Quit"
+
+[node name="NoSaveButton" parent="BackMainWindow/ScreenOverlay/MenuBox/MarginContainer/VBoxContainer/ButtonContainer" unique_id=881621894 instance=ExtResource("5_v63ll")]
+custom_minimum_size = Vector2(330, 120)
+layout_mode = 2
+button_text = "Quit anyway"
+
+[node name="Control" type="Control" parent="BackMainWindow" unique_id=196644794]
+process_mode = 3
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CloseBtn" type="TextureButton" parent="BackMainWindow/Control" unique_id=2088203918]
+process_mode = 3
+texture_filter = 1
+layout_mode = 0
+offset_left = 949.74994
+offset_top = -23.000015
+offset_right = 981.2407
+offset_bottom = 9.830811
+scale = Vector2(2.985, 2.985)
+texture_normal = ExtResource("4_vgx5q")
+ignore_texture_size = true
+stretch_mode = 3
+
+[connection signal="value_changed" from="ScreenOverlay/HSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="pressed" from="ScreenOverlay/Continue" to="." method="close_menu"]
+[connection signal="pressed" from="ScreenOverlay/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="ScreenOverlay/Tutorial" to="." method="_on_tutorial_pressed"]
+[connection signal="pressed" from="BackMainWindow/ScreenOverlay/MenuBox/MarginContainer/VBoxContainer/ButtonContainer/SaveButton2" to="BackMainWindow" method="_on_save_pressed"]
+[connection signal="pressed" from="BackMainWindow/ScreenOverlay/MenuBox/MarginContainer/VBoxContainer/ButtonContainer/NoSaveButton" to="BackMainWindow" method="_on_no_save_pressed"]
+[connection signal="pressed" from="BackMainWindow/Control/CloseBtn" to="BackMainWindow" method="_on_close_pressed"]

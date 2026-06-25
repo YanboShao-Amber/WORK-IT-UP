@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://dgkw82g7k2vja"]
+
+[ext_resource type="Script" uid="uid://dai8darcd7q2w" path="res://scripts/buildings/building_data.gd" id="1_kxybd"]
+[ext_resource type="Texture2D" uid="uid://c0ums0u5c7h5p" path="res://art_assets/buildings/final_buildings/sword_monument.webp" id="1_q27pm"]
+[ext_resource type="PackedScene" uid="uid://cr3veyftgvoeu" path="res://Scene/Combat/player_scene/Unit_Assassin.tscn" id="2_q27pm"]
+
+[resource]
+script = ExtResource("1_kxybd")
+icon = ExtResource("1_q27pm")
+building_name = "SwordMonument"
+description = "Sword Cultivator"
+type = 1
+base_scene_path = "uid://cs2uw4cq2noiw"
+cost = Dictionary[int, int]({
+2: 30,
+3: 30
+})
+product_type = "sword_cultivator"
+amount_per_cycle = 3
+production_time = 5.0
+max_production = 0
+minion_scene = ExtResource("2_q27pm")
+metadata/_custom_type_script = "uid://dai8darcd7q2w"
